@@ -16,11 +16,15 @@ import java.util.Properties;
  * Cấu hình server. Thứ tự ưu tiên (sau ghi đè trước):
  * <ol>
  *   <li>server.properties trong classpath (mặc định đóng gói sẵn)</li>
+ *   <li>server.local.properties ở thư mục gốc đồ án – cấu hình CSDL riêng của máy (database/setup.ps1 tạo)</li>
  *   <li>file ./server.properties cạnh nơi chạy (nếu có)</li>
  *   <li>System properties, ví dụ -Dserver.port=9090</li>
  * </ol>
  */
 public final class ServerConfig {
+
+    /** File cấu hình riêng từng máy (instance SQL Server, mật khẩu) – nằm ở thư mục gốc đồ án, có trong .gitignore. */
+    public static final String LOCAL_FILE = "server.local.properties";
 
     private final int port;
     private final int threadPoolSize;
@@ -57,6 +61,16 @@ public final class ServerConfig {
         try (InputStream in = ServerConfig.class.getResourceAsStream("/server.properties")) {
             if (in != null) {
                 p.load(new InputStreamReader(in, StandardCharsets.UTF_8));
+            }
+        }
+        // Cấu hình RIÊNG của từng máy (không đưa lên git): do database/setup.ps1 tạo ở thư mục gốc đồ án.
+        // Tìm ở thư mục chạy và thư mục cha (test Maven chạy trong server/ hoặc client/).
+        for (Path candidate : new Path[]{Path.of(LOCAL_FILE), Path.of("..", LOCAL_FILE)}) {
+            if (Files.isRegularFile(candidate)) {
+                try (Reader r = Files.newBufferedReader(candidate, StandardCharsets.UTF_8)) {
+                    p.load(r);
+                }
+                break;
             }
         }
         Path external = Path.of("server.properties");

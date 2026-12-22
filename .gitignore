@@ -6,4 +6,5 @@ target/
 *.iml
 nbproject/
 
-server/src/main/resources/server.properties
+# Cấu hình CSDL riêng từng máy (chứa mật khẩu) – do database/setup.ps1 tạo
+server.local.properties

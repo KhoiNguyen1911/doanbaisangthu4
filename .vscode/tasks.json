@@ -1,23 +1,23 @@
 {
     // Chạy bằng Ctrl+Shift+P → "Tasks: Run Task" (Ctrl+Shift+B = Build)
+    // Dùng Maven Wrapper (mvnw.cmd) trong repo → không cần cài Maven; cần JDK 17+ (JAVA_HOME hoặc PATH).
     "version": "2.0.0",
     "options": {
-        "env": { "JAVA_HOME": "C:\\Program Files\\Java\\jdk-22" },
         "shell": { "executable": "cmd.exe", "args": ["/d", "/c"] }
     },
     "tasks": [
         {
-            "label": "Build (mvn install, bỏ qua test)",
+            "label": "Build (bỏ qua test)",
             "type": "shell",
-            "command": "\"C:\\Program Files\\NetBeans-25\\netbeans\\java\\maven\\bin\\mvn.cmd\"",
+            "command": ".\\mvnw.cmd",
             "args": ["-B", "install", "-DskipTests"],
             "group": { "kind": "build", "isDefault": true },
             "problemMatcher": []
         },
         {
-            "label": "Chạy toàn bộ test",
+            "label": "Chạy toàn bộ test (cần SQL Server đã setup)",
             "type": "shell",
-            "command": "\"C:\\Program Files\\NetBeans-25\\netbeans\\java\\maven\\bin\\mvn.cmd\"",
+            "command": ".\\mvnw.cmd",
             "args": ["-B", "install"],
             "group": "test",
             "problemMatcher": []
@@ -25,24 +25,32 @@
         {
             "label": "Chạy server – cửa sổ Giám sát (Maven)",
             "type": "shell",
-            "command": "\"C:\\Program Files\\NetBeans-25\\netbeans\\java\\maven\\bin\\mvn.cmd\"",
+            "command": ".\\mvnw.cmd",
             "args": ["-q", "-pl", "server", "exec:java"],
             "problemMatcher": []
         },
         {
             "label": "Chạy client (Maven)",
             "type": "shell",
-            "command": "\"C:\\Program Files\\NetBeans-25\\netbeans\\java\\maven\\bin\\mvn.cmd\"",
+            "command": ".\\mvnw.cmd",
             "args": ["-q", "-pl", "client", "exec:java"],
             "problemMatcher": []
         },
         {
-            // Xóa các bảng của LibraryDB (SQL Server) → lần chạy server sau tự tạo lại + nạp dữ liệu mẫu.
-            // Dừng server trước khi chạy.
+            // Lần đầu trên máy mới: cấu hình SQL Server (mở cửa sổ Admin, Windows sẽ hỏi UAC)
+            "label": "Cài đặt CSDL SQL Server (lần đầu)",
+            "type": "shell",
+            "command": "powershell",
+            "args": ["-NoProfile", "-Command",
+                     "Start-Process powershell -Verb RunAs -ArgumentList '-NoProfile -ExecutionPolicy Bypass -NoExit -File \"%CD%\\database\\setup.ps1\"'"],
+            "problemMatcher": []
+        },
+        {
+            // Xóa các bảng của LibraryDB → lần chạy server sau tự tạo lại + nạp dữ liệu mẫu. Dừng server trước.
             "label": "Xóa database (nạp lại dữ liệu mẫu lần chạy sau)",
             "type": "shell",
-            "command": "sqlcmd",
-            "args": ["-S", ".\\SQLSERVER2022", "-E", "-d", "LibraryDB", "-b", "-f", "65001", "-i", "database\\reset-database.sql"],
+            "command": "powershell",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "database\\setup.ps1", "-ResetData"],
             "problemMatcher": []
         }
     ]

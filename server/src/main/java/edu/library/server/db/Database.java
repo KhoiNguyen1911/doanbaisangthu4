@@ -45,7 +45,18 @@ public class Database {
 
     /** Mở kết nối mới (người gọi phải đóng – dùng try-with-resources). */
     public Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(url, connectionProps);
+        if (connectionProps.getProperty("password", "").isEmpty()) {
+            throw new SQLException("Chưa cấu hình CSDL cho máy này (db.password trống). "
+                    + "Hãy chạy database\\setup.ps1 bằng PowerShell \"Run as administrator\" – script sẽ tạo file "
+                    + "server.local.properties ở thư mục gốc đồ án.");
+        }
+        try {
+            return DriverManager.getConnection(url, connectionProps);
+        } catch (SQLException e) {
+            throw new SQLException("Không kết nối được SQL Server (" + url.replaceAll(";databaseName=.*", "") + "): "
+                    + e.getMessage() + " → Kiểm tra SQL Server đang chạy và đã chạy database\\setup.ps1.", e.getSQLState(),
+                    e.getErrorCode(), e);
+        }
     }
 
     /** Tạo bảng (nếu chưa có) và nạp dữ liệu mẫu khi CSDL trống. */

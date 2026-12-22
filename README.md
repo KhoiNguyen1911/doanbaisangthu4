@@ -65,24 +65,39 @@ client đồng thời bằng **thread pool** và đảm bảo **không có 2 ng�
 
 ## 3. Chạy đồ án trên VS Code
 
-### Yêu cầu
-- **JDK 17 trở lên** (máy phát triển dùng JDK 22 tại `C:\Program Files\Java\jdk-22`).
-- **VS Code** + extension **Extension Pack for Java** (`vscjava.vscode-java-pack`) – VS Code sẽ gợi ý cài khi mở thư mục.
-- **Maven**: dùng bản cài sẵn, hoặc Maven đi kèm NetBeans (`C:\Program Files\NetBeans-25\netbeans\java\maven`) như cấu hình hiện tại.
-- **SQL Server** (instance `SQLSERVER2022`) đã bật TCP/IP và SQL Server Browser. Máy mới: chạy `database\enable-tcp-sqlserver.ps1` (quyền Admin), rồi
-  `sqlcmd -S .\SQLSERVER2022 -E -i database\setup-sqlserver.sql -v APP_PASSWORD="<db.password trong server.properties>"`.
-  Server tự tạo bảng + dữ liệu mẫu ở lần chạy đầu.
+### 3.1 Cài đặt (một lần cho mỗi máy)
+| Cần có | Ghi chú |
+|---|---|
+| **JDK 17 trở lên** | Ví dụ [Eclipse Temurin 21](https://adoptium.net) – khi cài nhớ tick *Set JAVA_HOME* / *Add to PATH*. Kiểm tra: `java -version` |
+| **SQL Server** (Express miễn phí) | [SQL Server 2022 Express](https://www.microsoft.com/sql-server/sql-server-downloads) → chọn kiểu **Basic**. Máy đã có SQL Server thì dùng luôn |
+| **VS Code** + **Extension Pack for Java** | VS Code tự gợi ý cài extension khi mở thư mục đồ án |
+| **Git** | Để clone repo |
+| ~~Maven~~ | **Không cần cài** – repo có sẵn Maven Wrapper (`mvnw.cmd`), lần đầu tự tải Maven về |
 
-> Nếu JDK hoặc Maven của bạn nằm ở đường dẫn khác, sửa `java.configuration.runtimes`, `maven.executable.path`
-> trong [.vscode/settings.json](.vscode/settings.json) và `JAVA_HOME` trong [.vscode/tasks.json](.vscode/tasks.json).
+### 3.2 Lấy bài về và chạy (dành cho người clone về)
+1. **Clone vào thư mục KHÔNG dấu, không khoảng trắng** (tránh lỗi bảng mã của Windows):
+   ```powershell
+   cd C:\
+   git clone https://github.com/KhoiNguyen1911/doanbaisangthu4.git
+   cd doanbaisangthu4
+   ```
+2. **Cài CSDL** – mở **PowerShell bằng "Run as administrator"**, `cd` vào thư mục đồ án rồi chạy:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File database\setup.ps1
+   ```
+   Script tự tìm instance SQL Server (có nhiều thì hỏi chọn), bật TCP/IP + đăng nhập Mixed, tạo CSDL `LibraryDB`,
+   `LibraryDB_Test`, tài khoản `library_app` với **mật khẩu ngẫu nhiên** và ghi file **`server.local.properties`**
+   (cấu hình riêng của máy, không đưa lên git). Thấy dòng **HOÀN TẤT!** là xong.
+   *(Trong VS Code cũng có task "Cài đặt CSDL SQL Server (lần đầu)" – Windows sẽ hỏi UAC.)*
+3. **Mở VS Code:** *File → Open Folder…* → chọn `C:\doanbaisangthu4`. Chờ thanh trạng thái báo Java đã nạp xong project (lần đầu 1–3 phút, cần mạng để tải thư viện).
+4. **Build lần đầu:** `Ctrl+Shift+B` (task *Build (bỏ qua test)*).
+5. **Chạy:** tab **Run and Debug** (`Ctrl+Shift+D`) → chọn **"Server + Client"** → **F5**.
+   - Cửa sổ **Giám sát Server** mở ra, tự khởi động ở cổng 8080 và **tự tạo bảng + dữ liệu mẫu** ở lần chạy đầu.
+   - Cửa sổ **client** mở ra → đăng nhập bằng [tài khoản mẫu](#4-tài-khoản-mẫu) (mật khẩu `123456`) hoặc bấm **Đăng ký thành viên**.
+6. Muốn thêm client thứ hai: chọn **"Client (JavaFX)"** và nhấn F5 lần nữa.
 
-### Các bước
-1. **File → Open Folder…** → chọn thư mục đồ án. Chờ thanh trạng thái báo Java đã nạp xong project (lần đầu ~1 phút).
-2. **Build lần đầu:** `Ctrl+Shift+B` (task *Build*) – Maven tải thư viện về và biên dịch.
-3. **Chạy:** mở tab **Run and Debug** (`Ctrl+Shift+D`), chọn **"Server + Client"**, nhấn **F5**.
-   - Cửa sổ **Giám sát Server** mở ra và tự khởi động ở cổng 8080.
-   - Cửa sổ **client** mở ra → đăng nhập bằng [tài khoản mẫu](#4-tài-khoản-mẫu).
-4. Muốn thêm client thứ hai: chọn **"Client (JavaFX)"** và nhấn F5 lần nữa.
+> Nếu server báo **"Chưa cấu hình CSDL cho máy này"** → chưa chạy bước 2.
+> Nếu báo **"Không kết nối được SQL Server"** → SQL Server chưa chạy, hoặc chạy lại bước 2 (quyền Administrator).
 
 | Cấu hình Run and Debug | Tác dụng |
 |---|---|
@@ -94,9 +109,10 @@ client đồng thời bằng **thread pool** và đảm bảo **không có 2 ng�
 
 | Task (`Ctrl+Shift+P` → *Tasks: Run Task*) | Tác dụng |
 |---|---|
-| Build (mvn install, bỏ qua test) | Biên dịch nhanh |
-| Chạy toàn bộ test | Chạy 61 test JUnit (trên CSDL `LibraryDB_Test`, không đụng dữ liệu thật) |
+| Build (bỏ qua test) | Biên dịch nhanh bằng `mvnw.cmd` |
+| Chạy toàn bộ test (cần SQL Server đã setup) | Chạy 61 test JUnit (trên CSDL `LibraryDB_Test`, không đụng dữ liệu thật) |
 | Chạy server / Chạy client (Maven) | Chạy không qua debugger |
+| Cài đặt CSDL SQL Server (lần đầu) | Chạy `database\setup.ps1` bằng quyền Administrator |
 | Xóa database | Xóa các bảng của `LibraryDB` (dừng server trước) → lần chạy sau server tạo lại + nạp dữ liệu mẫu |
 
 ## 4. Tài khoản mẫu
@@ -137,19 +153,18 @@ Ngày mượn/hạn trả trong dữ liệu mẫu **tính theo ngày chạy** n�
 
 ## 6. Chạy bằng dòng lệnh (không dùng VS Code)
 
-Mở PowerShell tại thư mục đồ án (thay đường dẫn Maven/JDK nếu khác):
+Mở PowerShell tại thư mục đồ án (cần JDK 17+, đã chạy `database\setup.ps1`). `mvnw.cmd` là Maven Wrapper có sẵn trong repo:
 
 ```powershell
-$env:JAVA_HOME = "C:\Program Files\Java\jdk-22"
-$mvn = "C:\Program Files\NetBeans-25\netbeans\java\maven\bin\mvn.cmd"
-& $mvn install                      # build + chạy 61 test
-& $mvn -pl server exec:java         # cửa sổ Giám sát Server
-& $mvn -pl client exec:java         # client (mở thêm cửa sổ PowerShell khác)
-& $mvn -pl server exec:java "-Dexec.args=--console"                                  # server không giao diện
-& $mvn -pl server exec:java "-Dexec.mainClass=edu.library.server.tools.LoadSimulator" "-Dexec.args=127.0.0.1 8080 50 TV-000038"
+.\mvnw.cmd install -DskipTests      # build
+.\mvnw.cmd install                  # build + chạy 61 test (cần SQL Server)
+.\mvnw.cmd -q -pl server exec:java  # cửa sổ Giám sát Server
+.\mvnw.cmd -q -pl client exec:java  # client (mở thêm cửa sổ PowerShell khác)
+.\mvnw.cmd -q -pl server exec:java "-Dexec.args=--console"                                  # server không giao diện
+.\mvnw.cmd -q -pl server exec:java "-Dexec.mainClass=edu.library.server.tools.LoadSimulator" "-Dexec.args=127.0.0.1 8080 50 TV-000038"
 ```
 
-> Dùng `exec:java` thay cho `javafx:run`: thư mục đồ án có dấu tiếng Việt, `javafx:run` truyền classpath qua dòng lệnh
+> Dùng `exec:java` thay cho `javafx:run`: nếu thư mục đồ án có dấu tiếng Việt, `javafx:run` truyền classpath qua dòng lệnh
 > nên bị lỗi bảng mã Cp1252 của Windows (xem [mục 14](#14-xử-lý-sự-cố)).
 
 ## 7. Chạy trên nhiều máy trong mạng LAN
@@ -160,15 +175,17 @@ $mvn = "C:\Program Files\NetBeans-25\netbeans\java\maven\bin\mvn.cmd"
 
 ## 8. Cấu hình
 
-File [server/src/main/resources/server.properties](server/src/main/resources/server.properties).
-Có thể ghi đè bằng file `server.properties` đặt ở thư mục chạy, hoặc tham số JVM `-Dkhóa=giá_trị` (ví dụ `-Dserver.port=9090`).
+Thứ tự đọc cấu hình (sau ghi đè trước):
+1. [server/src/main/resources/server.properties](server/src/main/resources/server.properties) – mặc định, **có trên git, không chứa mật khẩu**.
+2. **`server.local.properties`** ở thư mục gốc đồ án – instance SQL Server + mật khẩu **riêng của từng máy**, do `database\setup.ps1` tạo, **không đưa lên git**.
+3. Tham số JVM `-Dkhóa=giá_trị` (ví dụ `-Dserver.port=9090`).
 
 | Khóa | Mặc định | Ý nghĩa |
 |---|---|---|
 | `server.port` | 8080 | Cổng TCP |
 | `server.threadPoolSize` | 64 | Số thread phục vụ client (= số kết nối đồng thời tối đa) |
-| `db.url` | `jdbc:sqlserver://localhost;instanceName=SQLSERVER2022;databaseName=LibraryDB;encrypt=false` | Chuỗi kết nối SQL Server (JDBC tìm cổng qua SQL Server Browser) |
-| `db.user` / `db.password` | `library_app` / (ngẫu nhiên) | Tài khoản SQL của ứng dụng, tạo bằng `database\setup-sqlserver.sql` |
+| `db.url` | `jdbc:sqlserver://localhost;instanceName=<instance>;databaseName=LibraryDB;encrypt=false` | Chuỗi kết nối SQL Server (JDBC tìm cổng qua SQL Server Browser) – setup.ps1 ghi theo instance của máy |
+| `db.user` / `db.password` | `library_app` / (ngẫu nhiên mỗi máy) | Tài khoản SQL của ứng dụng, do `database\setup.ps1` tạo |
 | `db.testUrl` | `…databaseName=LibraryDB_Test…` | CSDL riêng cho kiểm thử – bị xóa và tạo lại trước mỗi test |
 | `db.seedIfEmpty` | true | Nạp dữ liệu mẫu khi CSDL trống |
 | `rules.loanDays` | 14 | Số ngày mượn |
@@ -305,8 +322,10 @@ Mã lỗi: `BAD_REQUEST`, `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `CONFLICT`, 
 │   │   ├── network/                ClientService, ApiException, ConnectionException
 │   │   └── ui/                     Navigator, Async, Formats, component/, controller/, controller/admin/
 │   └── src/main/resources/edu/library/client/   fxml/ (17 file FXML), css/theme.css, fonts/
-├── database/                       setup-sqlserver.sql, enable-tcp-sqlserver.ps1, reset-database.sql
+├── database/                       setup.ps1 (cài CSDL tự động), setup-sqlserver.sql, enable-tcp-sqlserver.ps1, reset-database.sql
 ├── docs/                           giao-thuc.md, screenshots/
+├── mvnw, mvnw.cmd, .mvn/           Maven Wrapper (không cần cài Maven)
+├── server.local.properties         (mỗi máy tự sinh bằng setup.ps1, KHÔNG có trên git)
 └── .vscode/                        settings, launch (Run and Debug), tasks
 ```
 
@@ -315,7 +334,7 @@ và cập nhật giao diện trên JavaFX thread; có trạng thái loading, th�
 
 ## 13. Kiểm thử
 
-Chạy: task **"Chạy toàn bộ test"** hoặc `mvn install` – **61 test, tất cả đạt** (chạy trên CSDL `LibraryDB_Test` của SQL Server).
+Chạy: task **"Chạy toàn bộ test"** hoặc `.\mvnw.cmd install` – **61 test, tất cả đạt** (chạy trên CSDL `LibraryDB_Test` của SQL Server).
 
 | Lớp test | Nội dung |
 |---|---|
@@ -334,10 +353,13 @@ Chạy: task **"Chạy toàn bộ test"** hoặc `mvn install` – **61 test, t�
 | `Could not find or load main class ...` | Đường dẫn thư mục có dấu tiếng Việt + Windows dùng bảng mã Cp1252. Cấu hình VS Code đã đặt `"shortenCommandLine": "jarmanifest"`; khi chạy bằng Maven hãy dùng `exec:java` (không dùng `javafx:run`). Cách triệt để: đổi tên thư mục sang không dấu, ví dụ `C:\do-an-mang-may-tinh`. |
 | Badge "Không kết nối" ở màn đăng nhập | Server chưa chạy, sai IP/cổng, hoặc tường lửa chặn cổng 8080. |
 | "Không mở được cổng 8080" | Cổng đang bị chương trình khác dùng → đổi cổng trên cửa sổ Giám sát hoặc `-Dserver.port=9090`. |
-| Muốn dữ liệu mẫu như ban đầu | Dừng server → task **"Xóa database"** (hoặc `sqlcmd -S .\SQLSERVER2022 -E -d LibraryDB -f 65001 -i database\reset-database.sql`) → chạy lại. |
-| `The TCP/IP connection to the host localhost … has failed` | Instance chưa bật TCP/IP hoặc SQL Server Browser chưa chạy → chạy `database\enable-tcp-sqlserver.ps1` bằng PowerShell **Run as administrator**. |
-| `Login failed for user 'library_app'` | Chưa chạy `database\setup-sqlserver.sql`, hoặc mật khẩu trong script khác `db.password` trong `server.properties`. |
-| Muốn xem dữ liệu | SQL Server Management Studio (SSMS) hoặc extension **SQL Server (mssql)** của VS Code: kết nối `localhost\SQLSERVER2022` (Windows Authentication) → CSDL `LibraryDB`. |
+| "Chưa cấu hình CSDL cho máy này (db.password trống)" | Chưa chạy `database\setup.ps1` → chạy bằng PowerShell **Run as administrator** (mục 3.2 bước 2). |
+| Muốn dữ liệu mẫu như ban đầu | Dừng server → task **"Xóa database"** (hoặc `powershell -ExecutionPolicy Bypass -File database\setup.ps1 -ResetData`) → chạy lại. |
+| `The TCP/IP connection to the host localhost … has failed` | SQL Server chưa chạy, hoặc instance chưa bật TCP/IP / SQL Server Browser → chạy lại `database\setup.ps1` bằng **Run as administrator**. |
+| `Login failed for user 'library_app'` | Chạy lại `database\setup.ps1` (tạo lại mật khẩu và ghi lại `server.local.properties`). |
+| setup.ps1 báo "cần quyền sysadmin" | Tài khoản Windows đang dùng không phải người cài SQL Server → đăng nhập Windows bằng tài khoản đã cài, hoặc nhờ người đó cấp quyền. |
+| Không chạy được script (`running scripts is disabled`) | Dùng đúng lệnh có `-ExecutionPolicy Bypass` như hướng dẫn. |
+| Muốn xem dữ liệu | SQL Server Management Studio (SSMS) hoặc extension **SQL Server (mssql)** của VS Code: kết nối `localhost\<instance>` (máy tác giả: `localhost\SQLSERVER2022`), Windows Authentication → CSDL `LibraryDB`. |
 | Chữ tiếng Việt lỗi dấu trong terminal | Terminal VS Code đã cấu hình UTF-8; với PowerShell ngoài VS Code chạy `chcp 65001` trước. |
 | Cảnh báo `Unsupported JavaFX configuration` | Do JavaFX nằm trên classpath (không dùng module). Không ảnh hưởng chức năng. |
 | Font khác Figma | Giao diện dùng **Inter** nếu có file `Inter-Regular/SemiBold/Bold.ttf` trong `client/src/main/resources/edu/library/client/fonts/`, nếu không dùng Segoe UI. |
