@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.AreaChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Cửa sổ Giám sát Server (controller được gán trong MonitorApp) -->
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <top>
+        <HBox styleClass="header">
+            <StackPane styleClass="logo-box"><Label text="RS"/></StackPane>
+            <VBox>
+                <Label text="Giám sát Server" styleClass="h1"/>
+                <Label fx:id="subtitleLabel" text="Remote School Library · TCP Server" styleClass="text-muted, text-small" maxWidth="520"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <HBox fx:id="statusBadge" styleClass="badge, badge-stopped" spacing="8" alignment="CENTER_LEFT" minWidth="-Infinity">
+                <Region fx:id="statusDot" styleClass="status-dot, dot-stopped"/>
+                <Label fx:id="statusLabel" text="Đã dừng"/>
+            </HBox>
+            <Label text="Cổng" styleClass="text-muted" minWidth="-Infinity"/>
+            <TextField fx:id="portField" prefWidth="80" minWidth="80"/>
+            <Button fx:id="startButton" text="▶  Khởi động" styleClass="btn-start" onAction="#start" minWidth="-Infinity"/>
+            <Button fx:id="stopButton" text="■  Dừng" styleClass="btn-stop" onAction="#stop" minWidth="-Infinity"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox styleClass="content">
+            <HBox fx:id="statsRow" spacing="14"/>
+            <HBox spacing="18" VBox.vgrow="SOMETIMES">
+                <VBox styleClass="card" HBox.hgrow="ALWAYS">
+                    <HBox alignment="CENTER_LEFT">
+                        <VBox>
+                            <Label text="Request / giây" styleClass="h3"/>
+                            <Label text="60 giây gần nhất" styleClass="text-muted, text-small"/>
+                        </VBox>
+                    </HBox>
+                    <AreaChart fx:id="rateChart" legendVisible="false" animated="false" createSymbols="false"
+                               prefHeight="210" minHeight="180">
+                        <xAxis><NumberAxis fx:id="xAxis" autoRanging="false" lowerBound="-59" upperBound="0" tickUnit="10"
+                                           minorTickVisible="false" side="BOTTOM"/></xAxis>
+                        <yAxis><NumberAxis fx:id="yAxis" forceZeroInRange="true" minorTickVisible="false" side="LEFT"/></yAxis>
+                    </AreaChart>
+                </VBox>
+                <VBox styleClass="card" prefWidth="560" minWidth="460">
+                    <HBox alignment="CENTER_LEFT">
+                        <VBox>
+                            <Label text="Client đang kết nối" styleClass="h3"/>
+                            <Label fx:id="clientsSubLabel" styleClass="text-muted, text-small"/>
+                        </VBox>
+                    </HBox>
+                    <TableView fx:id="clientsTable" prefHeight="210" focusTraversable="false">
+                        <columns>
+                            <TableColumn fx:id="idColumn" text="#" prefWidth="45"/>
+                            <TableColumn fx:id="addressColumn" text="ĐỊA CHỈ IP" prefWidth="150"/>
+                            <TableColumn fx:id="userColumn" text="NGƯỜI DÙNG" prefWidth="140"/>
+                            <TableColumn fx:id="sinceColumn" text="KẾT NỐI LÚC" prefWidth="95"/>
+                            <TableColumn fx:id="requestsColumn" text="REQUEST" prefWidth="80"/>
+                        </columns>
+                        <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/></columnResizePolicy>
+                    </TableView>
+                </VBox>
+            </HBox>
+            <VBox styleClass="card" VBox.vgrow="ALWAYS">
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <VBox>
+                        <Label text="Nhật ký request (realtime)" styleClass="h3"/>
+                        <Label text="Thời gian · Client · Người dùng · Lệnh · Kết quả · Thời gian xử lý" styleClass="text-muted, text-small"/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <CheckBox fx:id="errorsOnlyBox" text="Chỉ hiện lỗi / xung đột"/>
+                    <CheckBox fx:id="autoScrollBox" text="Tự cuộn" selected="true"/>
+                    <Button text="Đặt lại thống kê" styleClass="btn-secondary, btn-sm" onAction="#resetStats"/>
+                    <Button text="Xóa log" styleClass="btn-secondary, btn-sm" onAction="#clearLog"/>
+                </HBox>
+                <ListView fx:id="logView" styleClass="log-view" VBox.vgrow="ALWAYS" minHeight="160"/>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

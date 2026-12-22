@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import edu.library.client.ui.component.IconView?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Tổng quan thư viện (Thủ thư) -->
+<VBox styleClass="page" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="edu.library.client.ui.controller.admin.DashboardController">
+
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <VBox spacing="4">
+            <Label text="Tổng quan thư viện" styleClass="page-title"/>
+            <Label fx:id="greetingLabel" styleClass="page-subtitle"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Làm mới" styleClass="btn-secondary" onAction="#refresh">
+            <graphic><IconView name="refresh" size="16"/></graphic>
+        </Button>
+        <Button text="Mượn / Trả nhanh" styleClass="btn-primary" onAction="#goCounter">
+            <graphic><IconView name="arrow-right" size="16"/></graphic>
+        </Button>
+    </HBox>
+
+    <HBox fx:id="statsRow" spacing="16"/>
+
+    <HBox spacing="20">
+        <VBox styleClass="card" spacing="8" HBox.hgrow="ALWAYS">
+            <HBox styleClass="section-header">
+                <VBox spacing="2">
+                    <Label text="Lượt mượn theo tuần" styleClass="h3"/>
+                    <Label fx:id="weekTotalLabel" styleClass="text-muted, text-small"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="7 ngày qua" styleClass="chip"/>
+            </HBox>
+            <BarChart fx:id="weekChart" legendVisible="false" animated="false" prefHeight="280"
+                      categoryGap="28" barGap="0">
+                <xAxis><CategoryAxis side="BOTTOM"/></xAxis>
+                <yAxis><NumberAxis side="LEFT" minorTickVisible="false" tickUnit="1" forceZeroInRange="true"/></yAxis>
+            </BarChart>
+        </VBox>
+        <VBox styleClass="card" spacing="6" prefWidth="400" minWidth="340">
+            <HBox styleClass="section-header">
+                <VBox spacing="2">
+                    <Label text="Sách mượn nhiều nhất" styleClass="h3"/>
+                    <Label text="Trong 30 ngày qua" styleClass="text-muted, text-small"/>
+                </VBox>
+            </HBox>
+            <VBox fx:id="topBooksList"/>
+        </VBox>
+    </HBox>
+</VBox>

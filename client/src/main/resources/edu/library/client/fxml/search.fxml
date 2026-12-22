@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import edu.library.client.ui.component.IconView?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Màn Tìm kiếm sách (Thành viên) -->
+<VBox styleClass="page" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="edu.library.client.ui.controller.SearchController">
+
+    <VBox spacing="4">
+        <Label text="Tìm kiếm sách" styleClass="page-title"/>
+        <Label fx:id="subtitleLabel" text="Khám phá kho tài liệu của thư viện." styleClass="page-subtitle"/>
+    </VBox>
+
+    <!-- Thanh tìm kiếm + bộ lọc -->
+    <VBox styleClass="card, search-card">
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <HBox styleClass="input-group, search-field-group" HBox.hgrow="ALWAYS">
+                <IconView name="search" size="18"/>
+                <TextField fx:id="keywordField" promptText="Nhập tên sách, tác giả hoặc ISBN..."
+                           HBox.hgrow="ALWAYS" onAction="#search"/>
+            </HBox>
+            <Button text="Tìm kiếm" styleClass="btn-primary, btn-lg" onAction="#search">
+                <graphic><IconView name="search" size="16"/></graphic>
+            </Button>
+        </HBox>
+        <!-- FlowPane: tự xuống dòng khi cửa sổ hẹp -->
+        <FlowPane styleClass="filter-row" hgap="10" vgap="10">
+            <IconView name="filter" size="16"/>
+            <ComboBox fx:id="fieldBox" prefWidth="170"/>
+            <ComboBox fx:id="authorBox" prefWidth="200"/>
+            <ComboBox fx:id="categoryBox" prefWidth="190"/>
+            <HBox spacing="6" alignment="CENTER_LEFT">
+                <TextField fx:id="yearFromField" promptText="Từ năm" styleClass="year-field"/>
+                <Label text="–" styleClass="text-muted"/>
+                <TextField fx:id="yearToField" promptText="Đến năm" styleClass="year-field"/>
+            </HBox>
+            <CheckBox fx:id="onlyAvailableBox" text="Chỉ hiện sách còn" minWidth="-Infinity"/>
+            <Button text="Xóa lọc" styleClass="btn-ghost, btn-sm" onAction="#resetFilters" minWidth="-Infinity"/>
+        </FlowPane>
+    </VBox>
+
+    <!-- Tiêu đề kết quả -->
+    <HBox styleClass="result-header">
+        <Label fx:id="resultLabel" styleClass="h3"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label text="Sắp xếp:" styleClass="text-muted"/>
+        <ComboBox fx:id="sortBox" prefWidth="170"/>
+    </HBox>
+
+    <!-- Lưới thẻ sách -->
+    <FlowPane fx:id="resultGrid" styleClass="book-grid"/>
+
+    <VBox fx:id="emptyState" styleClass="empty-state" visible="false" managed="false">
+        <IconView name="search" size="40"/>
+        <Label text="Không tìm thấy sách phù hợp" styleClass="empty-title"/>
+        <Label text="Thử từ khóa khác hoặc bỏ bớt bộ lọc." styleClass="text-muted"/>
+    </VBox>
+
+    <!-- Phân trang -->
+    <HBox fx:id="pager" styleClass="pager">
+        <Button fx:id="prevButton" text="Trước" styleClass="btn-secondary, btn-sm" onAction="#prevPage">
+            <graphic><IconView name="chevron-left" size="14"/></graphic>
+        </Button>
+        <Label fx:id="pageLabel" styleClass="text-muted"/>
+        <Button fx:id="nextButton" text="Sau" styleClass="btn-secondary, btn-sm" onAction="#nextPage"
+                contentDisplay="RIGHT">
+            <graphic><IconView name="chevron-right" size="14"/></graphic>
+        </Button>
+    </HBox>
+</VBox>

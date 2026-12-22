@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Hồ sơ cá nhân: thông tin tài khoản + đổi mật khẩu -->
+<VBox styleClass="page" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="edu.library.client.ui.controller.ProfileController">
+
+    <VBox spacing="4">
+        <Label text="Hồ sơ cá nhân" styleClass="page-title"/>
+        <Label text="Quản lý thông tin tài khoản và bảo mật." styleClass="page-subtitle"/>
+    </VBox>
+
+    <HBox spacing="20">
+        <!-- Thẻ tóm tắt -->
+        <VBox styleClass="card, profile-card">
+            <StackPane styleClass="avatar, avatar-xl">
+                <Label fx:id="avatarLabel"/>
+            </StackPane>
+            <Label fx:id="nameLabel" styleClass="h2" wrapText="true"/>
+            <Label fx:id="roleLabel" styleClass="text-muted"/>
+            <HBox fx:id="statusBadgeHolder" alignment="CENTER"/>
+            <GridPane styleClass="info-grid" alignment="CENTER">
+                <Label text="Mã thành viên" styleClass="info-key" GridPane.rowIndex="0"/>
+                <Label fx:id="memberCodeLabel" styleClass="info-value" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Tên đăng nhập" styleClass="info-key" GridPane.rowIndex="1"/>
+                <Label fx:id="usernameInfoLabel" styleClass="info-value" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Ngày tạo" styleClass="info-key" GridPane.rowIndex="2"/>
+                <Label fx:id="createdLabel" styleClass="info-value" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            </GridPane>
+        </VBox>
+
+        <VBox spacing="20" HBox.hgrow="ALWAYS">
+            <!-- Thông tin cá nhân -->
+            <VBox styleClass="card" spacing="16">
+                <VBox spacing="2">
+                    <Label text="Thông tin cá nhân" styleClass="h3"/>
+                    <Label text="Họ tên, lớp và tên đăng nhập do thủ thư quản lý." styleClass="text-muted, text-small"/>
+                </VBox>
+                <GridPane styleClass="form-grid">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                    </columnConstraints>
+                    <VBox spacing="6" GridPane.rowIndex="0" GridPane.columnIndex="0">
+                        <Label text="Họ và tên" styleClass="field-label"/>
+                        <TextField fx:id="fullNameField" disable="true"/>
+                    </VBox>
+                    <VBox spacing="6" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                        <Label text="Lớp / Đơn vị" styleClass="field-label"/>
+                        <TextField fx:id="classField" disable="true"/>
+                    </VBox>
+                    <VBox spacing="6" GridPane.rowIndex="1" GridPane.columnIndex="0">
+                        <Label text="Email" styleClass="field-label"/>
+                        <TextField fx:id="emailField" promptText="ten@example.com"/>
+                    </VBox>
+                    <VBox spacing="6" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                        <Label text="Số điện thoại" styleClass="field-label"/>
+                        <TextField fx:id="phoneField" promptText="09xx xxx xxx"/>
+                    </VBox>
+                    <VBox spacing="6" GridPane.rowIndex="2" GridPane.columnIndex="0">
+                        <Label text="Ngày sinh" styleClass="field-label"/>
+                        <DatePicker fx:id="birthDatePicker" maxWidth="Infinity" promptText="dd/MM/yyyy"/>
+                    </VBox>
+                </GridPane>
+                <HBox alignment="CENTER_RIGHT">
+                    <Button fx:id="saveButton" text="Lưu thay đổi" styleClass="btn-primary" onAction="#saveProfile"/>
+                </HBox>
+            </VBox>
+
+            <!-- Đổi mật khẩu -->
+            <VBox styleClass="card" spacing="16">
+                <VBox spacing="2">
+                    <Label text="Đổi mật khẩu" styleClass="h3"/>
+                    <Label text="Nên sử dụng mật khẩu mạnh và duy nhất (ít nhất 6 ký tự)." styleClass="text-muted, text-small"/>
+                </VBox>
+                <GridPane styleClass="form-grid">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="33.3"/>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="33.3"/>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="33.3"/>
+                    </columnConstraints>
+                    <VBox spacing="6" GridPane.columnIndex="0">
+                        <Label text="Mật khẩu hiện tại" styleClass="field-label"/>
+                        <PasswordField fx:id="oldPasswordField"/>
+                    </VBox>
+                    <VBox spacing="6" GridPane.columnIndex="1">
+                        <Label text="Mật khẩu mới" styleClass="field-label"/>
+                        <PasswordField fx:id="newPasswordField"/>
+                    </VBox>
+                    <VBox spacing="6" GridPane.columnIndex="2">
+                        <Label text="Xác nhận mật khẩu mới" styleClass="field-label"/>
+                        <PasswordField fx:id="confirmPasswordField"/>
+                    </VBox>
+                </GridPane>
+                <HBox alignment="CENTER_LEFT">
+                    <Label fx:id="passwordError" styleClass="error-text" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                    <Button fx:id="changePasswordButton" text="Đổi mật khẩu" styleClass="btn-secondary" onAction="#changePassword"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </HBox>
+</VBox>

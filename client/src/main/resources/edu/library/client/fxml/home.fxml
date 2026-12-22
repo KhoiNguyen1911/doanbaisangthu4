@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import edu.library.client.ui.component.IconView?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Trang chủ Thành viên: lời chào, 4 thẻ số liệu, sách sắp đến hạn, thông báo -->
+<VBox styleClass="page" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="edu.library.client.ui.controller.HomeController">
+
+    <HBox alignment="CENTER_LEFT">
+        <VBox spacing="4">
+            <Label fx:id="greetingLabel" styleClass="page-title"/>
+            <Label text="Đây là tổng quan hoạt động thư viện của bạn hôm nay." styleClass="page-subtitle"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Tìm sách" styleClass="btn-primary" onAction="#goSearch">
+            <graphic><IconView name="search" size="16"/></graphic>
+        </Button>
+    </HBox>
+
+    <HBox fx:id="statsRow" spacing="16"/>
+
+    <HBox spacing="20">
+        <VBox styleClass="card" spacing="6" HBox.hgrow="ALWAYS">
+            <HBox styleClass="section-header">
+                <VBox spacing="2">
+                    <Label text="Sắp đến hạn trả" styleClass="h3"/>
+                    <Label text="Hãy trả hoặc gia hạn sách đúng hạn" styleClass="text-muted, text-small"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Hyperlink text="Xem tất cả" styleClass="link" onAction="#goLoans"/>
+            </HBox>
+            <VBox fx:id="dueList"/>
+        </VBox>
+        <VBox styleClass="card" spacing="6" prefWidth="380" minWidth="320">
+            <VBox spacing="2">
+                <Label text="Thông báo mới" styleClass="h3"/>
+                <Label text="Cập nhật từ thư viện" styleClass="text-muted, text-small"/>
+            </VBox>
+            <VBox fx:id="notificationList"/>
+        </VBox>
+    </HBox>
+</VBox>

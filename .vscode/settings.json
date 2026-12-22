@@ -1,0 +1,38 @@
+{
+    // ----- Java / Maven cho đồ án Remote School Library -----
+    // JDK dùng để chạy & build (máy này: JDK 22, code biên dịch theo chuẩn Java 17)
+    "java.configuration.runtimes": [
+        {
+            "name": "JavaSE-22",
+            "path": "C:\\Program Files\\Java\\jdk-22",
+            "default": true
+        }
+    ],
+    // Máy chưa cài Maven riêng → dùng Maven đi kèm NetBeans 25
+    "maven.executable.path": "C:\\Program Files\\NetBeans-25\\netbeans\\java\\maven\\bin\\mvn.cmd",
+    "maven.terminal.customEnv": [
+        { "environmentVariable": "JAVA_HOME", "value": "C:\\Program Files\\Java\\jdk-22" }
+    ],
+    "java.import.maven.enabled": true,
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "java.compile.nullAnalysis.mode": "disabled",
+
+    // Terminal tích hợp cũng dùng đúng JDK
+    "terminal.integrated.env.windows": {
+        "JAVA_HOME": "C:\\Program Files\\Java\\jdk-22"
+    },
+    // Terminal PowerShell chuyển sang UTF-8 (chcp 65001) để server in tiếng Việt không lỗi dấu
+    "terminal.integrated.profiles.windows": {
+        "PowerShell UTF-8": {
+            "source": "PowerShell",
+            "args": ["-NoExit", "-Command", "chcp 65001 > $null; [Console]::OutputEncoding = [Text.Encoding]::UTF8; [Console]::InputEncoding = [Text.Encoding]::UTF8"]
+        }
+    },
+    "terminal.integrated.defaultProfile.windows": "PowerShell UTF-8",
+
+    // Tiếng Việt
+    "files.encoding": "utf8",
+    "files.exclude": {
+        "**/target": true
+    }
+}

@@ -1,0 +1,109 @@
+/* Cửa sổ Giám sát Server – cùng token màu với client (Figma) */
+.root {
+    -primary: #2563EB; -primary-dark: #1D4ED8; -primary-soft: #EFF6FF;
+    -bg: #F8FAFC; -surface: #FFFFFF; -text: #0F172A; -text-2: #334155; -muted: #64748B; -subtle: #94A3B8;
+    -border: #E2E8F0; -hover: #F1F5F9;
+    -success: #059669; -success-soft: #ECFDF5; -warning: #D97706; -warning-soft: #FFFBEB;
+    -danger: #DC2626; -danger-soft: #FEF2F2; -violet: #6D28D9; -violet-soft: #F5F3FF;
+    -fx-font-family: "Inter", "Segoe UI", sans-serif;
+    -fx-font-size: 14px;
+    -fx-background-color: -bg;
+    -fx-accent: -primary;
+    -fx-focus-color: -primary;
+    -fx-faint-focus-color: #2563EB22;
+}
+.label { -fx-text-fill: -text; }
+.text-muted { -fx-text-fill: -muted; }
+.text-small { -fx-font-size: 12px; }
+.h1 { -fx-font-size: 22px; -fx-font-weight: bold; }
+.h3 { -fx-font-size: 15px; -fx-font-weight: bold; }
+
+.header {
+    -fx-background-color: -surface; -fx-border-color: -border; -fx-border-width: 0 0 1 0;
+    -fx-padding: 16 28; -fx-spacing: 14; -fx-alignment: center-left;
+}
+.logo-box {
+    -fx-background-color: #0F1E36; -fx-background-radius: 10;
+    -fx-min-width: 40; -fx-min-height: 40; -fx-max-width: 40; -fx-max-height: 40; -fx-alignment: center;
+}
+.logo-box .label { -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 15px; }
+.content { -fx-padding: 22 28; -fx-spacing: 18; }
+
+.card {
+    -fx-background-color: -surface; -fx-background-radius: 12; -fx-border-color: -border; -fx-border-radius: 12;
+    -fx-padding: 18 20; -fx-spacing: 10;
+}
+.stat-card { -fx-spacing: 4; }
+.stat-label { -fx-text-fill: -muted; -fx-font-size: 13px; -fx-font-weight: bold; }
+.stat-value { -fx-font-size: 28px; -fx-font-weight: bold; }
+.stat-sub { -fx-text-fill: -muted; -fx-font-size: 12px; }
+
+.badge { -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 5 12; -fx-background-radius: 999; }
+.badge-running { -fx-background-color: -success-soft; -fx-text-fill: -success; }
+.badge-stopped { -fx-background-color: -danger-soft; -fx-text-fill: -danger; }
+.status-dot { -fx-min-width: 8; -fx-min-height: 8; -fx-max-width: 8; -fx-max-height: 8; -fx-background-radius: 999; }
+.dot-running { -fx-background-color: -success; }
+.dot-stopped { -fx-background-color: -danger; }
+
+.button {
+    -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-border-radius: 8;
+    -fx-padding: 9 16; -fx-cursor: hand; -fx-background-insets: 0;
+}
+.btn-start { -fx-background-color: -success; -fx-text-fill: white; }
+.btn-start:hover { -fx-background-color: #047857; }
+.btn-stop { -fx-background-color: -danger; -fx-text-fill: white; }
+.btn-stop:hover { -fx-background-color: #B91C1C; }
+.btn-secondary { -fx-background-color: -surface; -fx-text-fill: -text-2; -fx-border-color: -border; }
+.btn-secondary:hover { -fx-background-color: -hover; }
+.btn-sm { -fx-padding: 5 10; -fx-font-size: 12px; }
+.button:disabled { -fx-opacity: 0.45; }
+
+.text-field {
+    -fx-background-color: -surface; -fx-background-radius: 8; -fx-border-color: -border; -fx-border-radius: 8;
+    -fx-padding: 8 10; -fx-font-size: 14px;
+}
+.text-field:focused { -fx-border-color: -primary; }
+.text-field:disabled { -fx-opacity: 1; -fx-background-color: -bg; -fx-text-fill: -muted; }
+.check-box { -fx-text-fill: -text-2; -fx-font-size: 13px; }
+
+/* Bảng client */
+.table-view { -fx-background-color: -surface; -fx-border-color: transparent; -fx-table-cell-border-color: transparent; }
+.table-view .column-header-background { -fx-background-color: -bg; }
+.table-view .column-header, .table-view .filler { -fx-background-color: transparent; -fx-border-color: transparent; -fx-size: 36; }
+.table-view .column-header .label { -fx-text-fill: -muted; -fx-font-size: 11px; -fx-font-weight: bold; -fx-alignment: center-left; }
+.table-row-cell { -fx-background-color: -surface; -fx-border-color: transparent transparent -border transparent; -fx-cell-size: 38; }
+.table-row-cell:selected { -fx-background-color: -primary-soft; }
+.table-cell { -fx-text-fill: -text; -fx-font-size: 12px; -fx-padding: 0 8; -fx-alignment: center-left; }
+.table-row-cell:selected .table-cell { -fx-text-fill: -text; }
+.table-view .placeholder .label { -fx-text-fill: -muted; }
+
+/* Log realtime – font đơn cách */
+.log-view { -fx-background-color: #0B1424; -fx-background-radius: 10; -fx-padding: 6; }
+.log-view .list-cell {
+    -fx-background-color: transparent; -fx-text-fill: #CBD5E1; -fx-padding: 2 8;
+    -fx-font-family: "Consolas", "Cascadia Mono", monospace; -fx-font-size: 12px;
+}
+.log-view .list-cell.log-error { -fx-text-fill: #FCA5A5; }
+.log-view .list-cell.log-conflict { -fx-text-fill: #FCD34D; }
+.log-view .list-cell.log-system { -fx-text-fill: #93C5FD; -fx-font-weight: bold; }
+.log-view .list-cell:selected { -fx-background-color: rgba(255,255,255,0.08); }
+.log-view .placeholder .label { -fx-text-fill: #64748B; }
+
+/* Biểu đồ */
+.chart { -fx-padding: 0; }
+.chart-plot-background { -fx-background-color: transparent; }
+.chart-vertical-grid-lines { -fx-stroke: transparent; }
+.chart-horizontal-grid-lines { -fx-stroke: -border; -fx-stroke-dash-array: 4 4; }
+.chart-horizontal-zero-line, .chart-vertical-zero-line { -fx-stroke: transparent; }
+.default-color0.chart-series-area-line { -fx-stroke: -primary; -fx-stroke-width: 2; }
+.default-color0.chart-series-area-fill { -fx-fill: #2563EB22; }
+.chart-area-symbol { -fx-background-color: transparent; -fx-padding: 0; }
+.axis { -fx-tick-label-fill: -muted; -fx-tick-label-font-size: 11px; }
+.axis-tick-mark, .axis-minor-tick-mark { -fx-stroke: transparent; }
+.axis:bottom { -fx-border-color: -border transparent transparent transparent; }
+.axis:left { -fx-border-color: transparent; }
+
+.scroll-bar { -fx-background-color: transparent; }
+.scroll-bar .thumb { -fx-background-color: #CBD5E1; -fx-background-radius: 999; }
+.scroll-bar .increment-button, .scroll-bar .decrement-button { -fx-padding: 0; }
+.scroll-bar .increment-arrow, .scroll-bar .decrement-arrow { -fx-shape: " "; -fx-padding: 0; }

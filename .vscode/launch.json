@@ -1,0 +1,81 @@
+{
+    // Chạy bằng tab "Run and Debug" (Ctrl+Shift+D) hoặc F5
+    //
+    // LƯU Ý: thư mục đồ án có dấu tiếng Việt, còn Windows máy này dùng bảng mã Cp1252
+    // → nếu truyền classpath trực tiếp, Java không đọc được đường dẫn.
+    // "shortenCommandLine": "jarmanifest" đưa classpath vào manifest của một jar tạm (mã hóa URL) nên chạy được.
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Server (cửa sổ Giám sát)",
+            "request": "launch",
+            // Mở cửa sổ Giám sát Server (Start/Stop, client, log, request/giây) và tự khởi động cổng 8080
+            "mainClass": "edu.library.server.ServerMain",
+            "projectName": "server",
+            // File library.db được tạo ở thư mục gốc đồ án
+            "cwd": "${workspaceFolder}",
+            "console": "internalConsole",
+            "shortenCommandLine": "jarmanifest",
+            "vmArgs": "-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8"
+        },
+        {
+            "type": "java",
+            "name": "Server (console)",
+            "request": "launch",
+            // Chạy không giao diện; gõ status / stop / start trong terminal
+            "mainClass": "edu.library.server.ServerMain",
+            "projectName": "server",
+            "args": "--console",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "shortenCommandLine": "jarmanifest",
+            "vmArgs": "-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8"
+        },
+        {
+            "type": "java",
+            "name": "Client (JavaFX)",
+            "request": "launch",
+            // ClientMain không kế thừa Application → chạy được với JavaFX trên classpath
+            "mainClass": "edu.library.client.ClientMain",
+            "projectName": "client",
+            "cwd": "${workspaceFolder}",
+            "console": "internalConsole",
+            "shortenCommandLine": "jarmanifest",
+            "vmArgs": "-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8"
+        },
+        {
+            "type": "java",
+            "name": "Mô phỏng 50 client cùng mượn 1 bản sao",
+            "request": "launch",
+            // Cần server đang chạy. Tham số: host port sốClient mãBảnSao tênĐăngNhập mậtKhẩu
+            "mainClass": "edu.library.server.tools.LoadSimulator",
+            "projectName": "server",
+            "args": "127.0.0.1 8080 50 TV-000038 thuthu.lan 123456",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "shortenCommandLine": "jarmanifest",
+            "vmArgs": "-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8"
+        },
+        {
+            "type": "java",
+            "name": "Server (console, cổng 9090)",
+            "request": "launch",
+            "mainClass": "edu.library.server.ServerMain",
+            "projectName": "server",
+            "args": "--console",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "shortenCommandLine": "jarmanifest",
+            "vmArgs": "-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -Dserver.port=9090"
+        }
+    ],
+    "compounds": [
+        {
+            // Chạy server (cửa sổ Giám sát) rồi client cùng lúc (F5 với cấu hình này)
+            "name": "Server + Client",
+            "configurations": ["Server (cửa sổ Giám sát)", "Client (JavaFX)"],
+            "stopAll": true
+        }
+    ]
+}

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import edu.library.client.ui.component.IconView?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+
+<!-- Màn Đăng nhập: trái là panel giới thiệu nền xanh, phải là form (theo Figma) -->
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="edu.library.client.ui.controller.LoginController">
+
+    <!-- ================= Panel trái ================= -->
+    <StackPane styleClass="login-hero" HBox.hgrow="ALWAYS" prefWidth="640" minWidth="420">
+        <!-- Vòng tròn trang trí -->
+        <Pane mouseTransparent="true">
+            <Circle styleClass="hero-circle" centerX="560" centerY="640" radius="220"/>
+            <Circle styleClass="hero-circle" centerX="80" centerY="80" radius="120"/>
+        </Pane>
+        <VBox spacing="0">
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <StackPane styleClass="hero-logo-box">
+                    <IconView name="book" size="20"/>
+                </StackPane>
+                <VBox>
+                    <Label text="Remote School" styleClass="hero-brand"/>
+                    <Label text="Library Management" styleClass="hero-brand-sub"/>
+                </VBox>
+            </HBox>
+            <Region VBox.vgrow="ALWAYS"/>
+            <VBox spacing="22" maxWidth="460">
+                <Region styleClass="hero-divider"/>
+                <Label text="Thư viện của bạn,&#10;ở bất cứ nơi đâu." styleClass="hero-title" wrapText="true"/>
+                <Label text="Tra cứu, mượn và quản lý sách dễ dàng trên một nền tảng kết nối an toàn."
+                       styleClass="hero-text" wrapText="true"/>
+                <HBox spacing="12">
+                    <VBox styleClass="hero-stat" HBox.hgrow="ALWAYS">
+                        <Label text="12.500+" styleClass="hero-stat-value"/>
+                        <Label text="Đầu sách" styleClass="hero-stat-label"/>
+                    </VBox>
+                    <VBox styleClass="hero-stat" HBox.hgrow="ALWAYS">
+                        <Label text="3.200+" styleClass="hero-stat-value"/>
+                        <Label text="Thành viên" styleClass="hero-stat-label"/>
+                    </VBox>
+                    <VBox styleClass="hero-stat" HBox.hgrow="ALWAYS">
+                        <Label text="24/7" styleClass="hero-stat-value"/>
+                        <Label text="Tra cứu" styleClass="hero-stat-label"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Label fx:id="footerLabel" styleClass="hero-footer"/>
+        </VBox>
+    </StackPane>
+
+    <!-- ================= Form đăng nhập ================= -->
+    <StackPane styleClass="login-form-pane" HBox.hgrow="ALWAYS" prefWidth="640" minWidth="460">
+        <VBox styleClass="login-form" fillWidth="true" StackPane.alignment="CENTER">
+            <VBox spacing="6">
+                <Label text="CHÀO MỪNG TRỞ LẠI" styleClass="eyebrow"/>
+                <Label text="Đăng nhập tài khoản" styleClass="h1"/>
+                <Label text="Nhập thông tin để truy cập thư viện trường học." styleClass="page-subtitle"/>
+            </VBox>
+
+            <VBox spacing="6">
+                <padding><Insets top="6"/></padding>
+                <Label text="Vai trò đăng nhập" styleClass="field-label"/>
+                <ComboBox fx:id="roleBox" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="6">
+                <Label text="Tên đăng nhập" styleClass="field-label"/>
+                <HBox fx:id="usernameGroup" styleClass="input-group">
+                    <IconView name="user" size="18"/>
+                    <TextField fx:id="usernameField" promptText="Nhập tên đăng nhập" HBox.hgrow="ALWAYS"/>
+                </HBox>
+            </VBox>
+
+            <VBox spacing="6">
+                <Label text="Mật khẩu" styleClass="field-label"/>
+                <HBox fx:id="passwordGroup" styleClass="input-group">
+                    <IconView name="lock" size="18"/>
+                    <StackPane HBox.hgrow="ALWAYS" alignment="CENTER_LEFT">
+                        <PasswordField fx:id="passwordField" promptText="Nhập mật khẩu"/>
+                        <TextField fx:id="passwordVisibleField" promptText="Nhập mật khẩu" visible="false"/>
+                    </StackPane>
+                    <Button fx:id="togglePasswordButton" styleClass="icon-button" onAction="#togglePassword"
+                            focusTraversable="false" accessibleText="Hiện/ẩn mật khẩu">
+                        <graphic><IconView fx:id="eyeIcon" name="eye" size="18"/></graphic>
+                    </Button>
+                </HBox>
+            </VBox>
+
+            <VBox spacing="6">
+                <Label text="Server" styleClass="field-label"/>
+                <HBox fx:id="serverGroup" styleClass="input-group">
+                    <IconView name="server" size="18"/>
+                    <TextField fx:id="serverField" promptText="địa chỉ:cổng, ví dụ 127.0.0.1:8080" HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="serverBadge" styleClass="badge, server-badge-checking" text="Đang kiểm tra"/>
+                </HBox>
+            </VBox>
+
+            <HBox alignment="CENTER_LEFT">
+                <CheckBox fx:id="rememberBox" text="Ghi nhớ đăng nhập"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Hyperlink text="Quên mật khẩu?" styleClass="link" onAction="#forgotPassword"/>
+            </HBox>
+
+            <HBox fx:id="messageBox" spacing="8" alignment="CENTER_LEFT" visible="false" managed="false">
+                <IconView fx:id="messageIcon" name="alert-circle" size="16"/>
+                <Label fx:id="messageLabel" wrapText="true" HBox.hgrow="ALWAYS"/>
+            </HBox>
+
+            <Button fx:id="loginButton" text="Đăng nhập" styleClass="btn-primary, btn-lg" maxWidth="Infinity"
+                    defaultButton="true" onAction="#login" contentDisplay="RIGHT" graphicTextGap="10">
+                <graphic><IconView name="arrow-right" size="18"/></graphic>
+            </Button>
+
+            <HBox alignment="CENTER" spacing="4">
+                <Label text="Chưa có tài khoản?" styleClass="text-muted"/>
+                <Hyperlink text="Đăng ký thành viên" styleClass="link" onAction="#openRegister"/>
+            </HBox>
+
+            <Label text="Cần hỗ trợ? Liên hệ thủ thư hoặc quản trị viên hệ thống." styleClass="text-muted, text-small"
+                   maxWidth="Infinity" alignment="CENTER"/>
+        </VBox>
+    </StackPane>
+</HBox>

@@ -1,0 +1,8 @@
+== Mô phỏng 50 client cùng mượn bản sao TV-000038 trên 127.0.0.1:18080 ==
+Đã mở 50 kết nối. Chờ 2 giây (xem số client trên màn Giám sát)...
+  ✔ THÀNH CÔNG: Mượn sách thành công. Hạn trả: 29/12/2026.
+Kết quả sau 197 ms:
+   49 × CONFLICT: Bản sao vừa được người khác mượn.
+    1 × OK
+=> ĐÚNG: chỉ 1 client mượn được, các client còn lại bị từ chối.
+Dọn dẹp: đã trả lại TV-000038

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.AreaChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Giám sát Server (xem từ xa qua SERVER_STATS) -->
+<VBox fx:id="page" styleClass="page" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="edu.library.client.ui.controller.admin.MonitorPageController">
+
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <VBox spacing="4">
+            <Label text="Giám sát Server" styleClass="page-title"/>
+            <Label text="Số liệu realtime từ server, tự cập nhật mỗi 2 giây. Nút Start/Stop nằm trên cửa sổ Giám sát của máy chủ."
+                   styleClass="page-subtitle" wrapText="true"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <HBox fx:id="statusHolder"/>
+    </HBox>
+
+    <HBox fx:id="statsRow" spacing="16"/>
+
+    <HBox spacing="20">
+        <VBox styleClass="card" spacing="8" HBox.hgrow="ALWAYS">
+            <Label text="Request / giây" styleClass="h3"/>
+            <Label text="60 giây gần nhất" styleClass="text-muted, text-small"/>
+            <AreaChart fx:id="rateChart" legendVisible="false" animated="false" createSymbols="false" prefHeight="220">
+                <xAxis><NumberAxis autoRanging="false" lowerBound="-59" upperBound="0" tickUnit="10" minorTickVisible="false"/></xAxis>
+                <yAxis><NumberAxis forceZeroInRange="true" minorTickVisible="false"/></yAxis>
+            </AreaChart>
+        </VBox>
+        <VBox styleClass="card" spacing="8" prefWidth="480" minWidth="400">
+            <Label text="Client đang kết nối" styleClass="h3"/>
+            <Label fx:id="clientsSub" styleClass="text-muted, text-small"/>
+            <TableView fx:id="clientsTable" prefHeight="220" focusTraversable="false">
+                <columns>
+                    <TableColumn fx:id="addressColumn" text="ĐỊA CHỈ IP" prefWidth="150"/>
+                    <TableColumn fx:id="userColumn" text="NGƯỜI DÙNG" prefWidth="140"/>
+                    <TableColumn fx:id="sinceColumn" text="LÚC" prefWidth="80"/>
+                    <TableColumn fx:id="requestsColumn" text="REQ" prefWidth="60"/>
+                </columns>
+                <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/></columnResizePolicy>
+            </TableView>
+        </VBox>
+    </HBox>
+
+    <VBox styleClass="card" spacing="8">
+        <Label text="Nhật ký request gần nhất" styleClass="h3"/>
+        <ListView fx:id="logView" styleClass="log-list" prefHeight="220"/>
+    </VBox>
+</VBox>
